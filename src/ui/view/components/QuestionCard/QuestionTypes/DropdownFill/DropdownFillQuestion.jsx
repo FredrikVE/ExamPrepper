@@ -1,7 +1,7 @@
 // src/ui/view/components/QuestionCard/QuestionTypes/DropdownFill/DropdownFillQuestion.jsx
 import DropdownFillItem from "./DropdownFillItem.jsx";
 import DropdownFillProgress from "./DropdownFillProgress.jsx";
-import { getDropdownFillItems, getDropdownFillOptions } from "./dropdownFillUtils.js";
+import { getDropdownFillItemOptions, getDropdownFillItems, getDropdownFillOptions } from "./dropdownFillUtils.js";
 
 export default function DropdownFillQuestion({ question, answer, answerOptionOrder, submitted, showAllFeedback, onDropdownFillAnswer, t }) {
 	const options = getDropdownFillOptions(question);
@@ -15,7 +15,7 @@ export default function DropdownFillQuestion({ question, answer, answerOptionOrd
 						key={item.id}
 						question={question}
 						item={item}
-						options={options}
+						options={getDropdownFillItemOptions(item, options)}
 						answer={answer}
 						submitted={submitted}
 						showAllFeedback={showAllFeedback}

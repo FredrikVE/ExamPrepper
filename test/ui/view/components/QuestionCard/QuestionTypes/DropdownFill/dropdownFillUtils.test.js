@@ -1,7 +1,30 @@
 import { describe, expect, test } from "@jest/globals";
-import { getDropdownFillItems, getDropdownFillOptions } from "../../../../../../../src/ui/view/components/QuestionCard/QuestionTypes/DropdownFill/dropdownFillUtils.js";
+import { getDropdownFillItemOptions, getDropdownFillItems, getDropdownFillOptions } from "../../../../../../../src/ui/view/components/QuestionCard/QuestionTypes/DropdownFill/dropdownFillUtils.js";
 
 describe("dropdownFillUtils", () => {
+	test("uses each item's own options when the item has them", () => {
+		const questionOptions = [
+			{ id: "a", label: "a", position: 1 },
+			{ id: "c", label: "c", position: 1 }
+		];
+		const item = {
+			id: "second",
+			options: [
+				{ id: "d", label: "d", position: 2 },
+				{ id: "c", label: "c", position: 1 }
+			]
+		};
+
+		expect(getDropdownFillItemOptions(item, questionOptions).map((option) => option.id)).toEqual(["c", "d"]);
+	});
+
+	test("falls back to the question options when the item has none", () => {
+		const questionOptions = [{ id: "a", label: "a", position: 1 }];
+
+		expect(getDropdownFillItemOptions({ id: "first" }, questionOptions)).toBe(questionOptions);
+		expect(getDropdownFillItemOptions({ id: "first", options: [] }, questionOptions)).toBe(questionOptions);
+	});
+
 	test("keeps dropdown options sorted by position", () => {
 		const question = {
 			options: [

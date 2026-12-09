@@ -4,6 +4,15 @@ export function getDropdownFillOptions(question) {
 	return sortByPosition(Array.isArray(question?.options) ? question.options : []);
 }
 
+// Hvert felt kan ha sine egne alternativer. Mangler de, brukes spørsmålets felles liste.
+export function getDropdownFillItemOptions(item, questionOptions) {
+	if (Array.isArray(item?.options) && item.options.length > 0) {
+		return sortByPosition(item.options);
+	}
+
+	return questionOptions;
+}
+
 export function getDropdownFillItems(question, answerOptionOrder = null) {
 	return orderItemsByIndexOrder(
 		sortByPosition(Array.isArray(question?.items) ? question.items : []),
